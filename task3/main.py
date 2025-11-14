@@ -8,6 +8,7 @@ DIR_COLOR = Fore.CYAN
 FILE_COLOR = Fore.GREEN
 ERROR_COLOR = Fore.RED
 
+
 def print_tree(root: Path, prefix: str = ""):
     try:
         entries = list(root.iterdir())
@@ -29,8 +30,8 @@ def print_tree(root: Path, prefix: str = ""):
 
     all_entries = folders + files
 
-    for index, entry in enumerate(entries):
-        is_last = (index == len(entries) - 1)
+    for index, entry in enumerate(all_entries):
+        is_last = (index == len(all_entries) - 1)
         branch = "┗━ " if is_last else "┣━ "
 
         if entry.is_dir():
@@ -41,6 +42,7 @@ def print_tree(root: Path, prefix: str = ""):
                 print_tree(entry, prefix + "┃  ")
         else:
             print(prefix + branch + FILE_COLOR + entry.name)
+
 
 def main() -> int:
     if len(sys.argv) != 2:
@@ -61,5 +63,6 @@ def main() -> int:
     print(DIR_COLOR + f"{path.name}/")
     print_tree(path)
     return 0
+
 
 main()
